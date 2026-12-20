@@ -18,6 +18,7 @@ export interface SceneCallbacks {
 
 export interface AdventSceneController {
   setOpenedDays: (days: number[]) => void;
+  focusWindow: (day: number) => void;
   resetCamera: () => void;
   dispose: () => void;
 }
@@ -137,6 +138,7 @@ export function createAdventHouseScene(
     callbacks.onWebGLUnavailable?.();
     return {
       setOpenedDays: () => {},
+      focusWindow: () => {},
       resetCamera: () => {},
       dispose: () => {},
     };
@@ -249,9 +251,9 @@ export function createAdventHouseScene(
   const skyDome = new THREE.Mesh(skyGeo, skyMat);
   scene.add(skyDome);
 
-  // Soft glowing crescent/full winter moon behind the cottage
+  // Soft glowing winter moon framing the open left sky clear of header text
   const moonGroup = new THREE.Group();
-  moonGroup.position.set(-14, 16, -28);
+  moonGroup.position.set(-25, 11.2, -26);
   const moonMat = track(
     new THREE.MeshBasicMaterial({ color: '#fff3d6', fog: false })
   );
@@ -1718,6 +1720,23 @@ export function createAdventHouseScene(
       for (const rig of windowRigs) {
         rig.isOpen = set.has(rig.day);
       }
+    },
+    focusWindow(day: number) {
+      const placement = WINDOW_PLACEMENTS.find((w) => w.day === day);
+      if (!placement) return;
+      const dist = camera.aspect < 0.85 ? 24.5 : 18.2;
+      const normalX = Math.sin(placement.rotY);
+      const normalZ = Math.cos(placement.rotY);
+      // Slight gentle angle so the 3D depth of the cottage reads beautifully
+      const sideX = Math.cos(placement.rotY) * 0.24;
+      const sideZ = -Math.sin(placement.rotY) * 0.24;
+      _targetCamGoal.set(
+        placement.pos[0] * 0.35 + (normalX + sideX) * dist,
+        Math.max(5.0, placement.pos[1] + 2.8),
+        placement.pos[2] * 0.35 + (normalZ + sideZ) * dist
+      );
+      _targetLookGoal.set(0, Math.min(4.2, Math.max(2.6, placement.pos[1] * 0.82)), 0);
+      cameraResetActive = true;
     },
     resetCamera() {
       _targetCamGoal.copy(DEFAULT_CAMERA_POS);

@@ -1,6 +1,6 @@
 {
   "name": "Calendario de Adviento 3D",
-  "description": "Calendario de Adviento 3D interactivo con estética claymorphism de una casita navideña rosada, 24 ventanitas animadas, nieve suave y melodía navideña.",
+  "description": "Calendario de Adviento 3D interactivo de una casita navideña rosada con 24 cartas románticas de diciembre, canciones dedicadas, nieve suave y melodía navideña.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

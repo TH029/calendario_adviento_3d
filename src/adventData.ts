@@ -1,233 +1,305 @@
+export type ArtistGroup = 'BTS' | 'Chase Atlantic' | 'Latin Mafia';
+
 export interface AdventDay {
   day: number;
-  title: string;
-  message: string;
-  challenge: string;
-  icon: string;
+  dateLabel: string;
+  songTitle: string;
+  songArtist: string;
+  artistGroup: ArtistGroup;
+  quote: string;
+  letter: string;
 }
 
 export const TOTAL_ADVENT_DAYS = 24;
 
+export const ARTIST_GROUPS: readonly ArtistGroup[] = [
+  'BTS',
+  'Chase Atlantic',
+  'Latin Mafia',
+];
+
 export const ADVENT_DAYS: AdventDay[] = [
   {
     day: 1,
-    title: 'La Primera Luz de Invierno',
-    message:
-      'Hoy se enciende la magia de diciembre. Cada pequeño instante guardado con cariño ilumina los días fríos mucho más que mil guirnaldas.',
-    challenge:
-      'Enciende una vela o pon luces cálidas en tu habitación y respira profundo cinco veces agradeciendo por este mes.',
-    icon: '✦',
+    dateLabel: '1 de diciembre',
+    songTitle: 'Still With You',
+    songArtist: 'Jungkook (BTS)',
+    artistGroup: 'BTS',
+    quote:
+      'Hoy empieza diciembre, y qué bonito coincidir contigo justo en esta época del año.',
+    letter:
+      'Dicen que el último mes siempre trae cierres, pero contigo se siente más como el inicio de algo que me tiene sonriendo frente a la pantalla más de lo normal. No sé qué planes nos tenga guardados este mes, pero si incluyen seguir hablando contigo, ya empezó con el pie derecho.',
   },
   {
     day: 2,
-    title: 'Aroma a Canela y Hogar',
-    message:
-      'No hay nada tan reconfortante como el olor de una bebida caliente mientras afuera cae la tarde y el mundo baja su ritmo.',
-    challenge:
-      'Prepárate un chocolate caliente, té o café con un toque de canela y disfrútalo sin mirar el teléfono.',
-    icon: '☕',
+    dateLabel: '2 de diciembre',
+    songTitle: 'Into It',
+    songArtist: 'Chase Atlantic',
+    artistGroup: 'Chase Atlantic',
+    quote:
+      'No sé exactamente qué somos todavía, pero sí sé que me encanta cómo me haces sentir.',
+    letter:
+      'Estamos en ese punto tan curioso donde no hay etiquetas, pero igual te busco, me importas y espero tus mensajes. No tengo afán por ponerle un nombre a esto, porque mientras se siga sintiendo así de bien, me basta y me sobra.',
   },
   {
     day: 3,
-    title: 'Palabras que Abrazan',
-    message:
-      'A veces un mensaje inesperado se convierte en el mejor regalo del día. Tu voz puede abrigar el corazón de alguien más.',
-    challenge:
-      'Envíale hoy una nota breve y sincera a alguien que extrañas para recordarle cuánto lo aprecias.',
-    icon: '✉',
+    dateLabel: '3 de diciembre',
+    songTitle: 'Julieta',
+    songArtist: 'Latin Mafia',
+    artistGroup: 'Latin Mafia',
+    quote:
+      'Cada vez que veo tu notificación en el celular, se me escapa una sonrisa (y no pienso negarlo).',
+    letter:
+      'Es gracioso cómo un mensaje tuyo puede cambiarme el humor de la nada y hacer que cualquier rato aburrido valga la pena. Si a esto se le llama coincidir bonito, entonces me está gustando demasiado el resultado.',
   },
   {
     day: 4,
-    title: 'Canciones de Nieve',
-    message:
-      'La música guarda recuerdos como si fueran esferas de cristal: basta una nota suave para volver a los momentos más dulces.',
-    challenge:
-      'Escucha tu canción navideña o invernal favorita mientras haces una tarea cotidiana con calma.',
-    icon: '♪',
+    dateLabel: '4 de diciembre',
+    songTitle: 'Serendipity',
+    songArtist: 'Jimin (BTS)',
+    artistGroup: 'BTS',
+    quote:
+      'Me gusta muchísimo la calma y la emoción que mezclas en mí al mismo tiempo.',
+    letter:
+      'Hablar contigo es raro en el mejor sentido: me da tranquilidad saber que estás ahí, pero al mismo tiempo me acelera un poquito la curiosidad por todo lo que nos falta vivir juntos.',
   },
   {
     day: 5,
-    title: 'Pequeños Deseos en Papel',
-    message:
-      'Escribir lo que soñamos es el primer paso para darle forma. Incluso los deseos más pequeños merecen un rincón bonito.',
-    challenge:
-      'Anota tres cosas bonitas que te gustaría vivir antes de que termine el año y guárdalas en un lugar especial.',
-    icon: '✎',
+    dateLabel: '5 de diciembre',
+    songTitle: 'Flores',
+    songArtist: 'Latin Mafia',
+    artistGroup: 'Latin Mafia',
+    quote:
+      'Gracias por ser mi persona favorita para contarle cualquier bobada del día.',
+    letter:
+      'No importa si fue algo súper importante o la tontería más pequeña que me pasó, mi primer impulso siempre es enviarte un mensaje. Esa confianza tan rápida que agarramos no se da con cualquiera.',
   },
   {
     day: 6,
-    title: 'Brillo de Estrellas Cercanas',
-    message:
-      'Aunque el cielo esté nublado o la noche parezca larga, siempre hay una constelación silenciosa guiándonos de regreso a casa.',
-    challenge:
-      'Asómate a la ventana esta noche durante un minuto y observa el cielo en silencio.',
-    icon: '✧',
+    dateLabel: '6 de diciembre',
+    songTitle: 'Euphoria',
+    songArtist: 'Jungkook (BTS)',
+    artistGroup: 'BTS',
+    quote:
+      'De todas las cosas que pasaron este año, conocerte y empezar a hablar así es de mis favoritas.',
+    letter:
+      'Uno nunca se imagina quién va a llegar a moverle el piso sin hacer ruido, y tú llegaste justo en el momento indicado. Definitivamente, eres el plot twist más lindo de mi año.',
   },
   {
     day: 7,
-    title: 'Detalles Hechos a Mano',
-    message:
-      'Lo que se crea con paciencia y cariño tiene una calidez imposible de imitar. Cada pliegue y trazo cuenta una historia.',
-    challenge:
-      'Dibuja un copo de nieve, recorta una estrella de papel o arma un pequeño detalle decorativo para tu espacio.',
-    icon: '❄',
+    dateLabel: '7 de diciembre',
+    songTitle: 'Friends',
+    songArtist: 'Chase Atlantic',
+    artistGroup: 'Chase Atlantic',
+    quote:
+      'Contigo el tiempo pasa demasiado rápido… y eso siempre es una buena señal.',
+    letter:
+      'Da igual si llevamos horas hablando por chat o compartiendo un rato, siempre siento que nos faltó tiempo. Cuando alguien se siente así de ligero y divertido, una no quiere que el reloj avance.',
   },
   {
     day: 8,
-    title: 'Un Rincón de Calma',
-    message:
-      'En medio de las prisas de diciembre, regalarte un espacio ordenado y luminoso también es una forma de quererte.',
-    challenge:
-      'Ordena una pequeña superficie de tu casa (un escritorio o mesita de noche) y añade un toque bonito.',
-    icon: '⌂',
+    dateLabel: '8 de diciembre',
+    songTitle: 'No digas nada',
+    songArtist: 'Latin Mafia',
+    artistGroup: 'Latin Mafia',
+    quote:
+      'Me encanta la química que hay entre nosotros, incluso en los silencios.',
+    letter:
+      'Es de esas conexiones donde no hace falta forzar la conversación ni rellenar espacios incómodos. Hay algo en nuestra vibra que simplemente encaja, y aunque no lo digamos en voz alta, los dos lo notamos.',
   },
   {
     day: 9,
-    title: 'Recuerdos Dorados',
-    message:
-      'Las mejores fotografías no siempre son las más nítidas, sino las que todavía nos hacen sonreír cuando volvemos a mirarlas.',
-    challenge:
-      'Busca una foto feliz de este año en tu galería y compártela con quien estuvo en ese momento.',
-    icon: '◈',
+    dateLabel: '9 de diciembre',
+    songTitle: 'Sweet Night',
+    songArtist: 'V (BTS)',
+    artistGroup: 'BTS',
+    quote:
+      'Hay personas que llegan de la nada y lo cambian todo para bien. Tú eres una de esas.',
+    letter:
+      'Sin darte cuenta, le pusiste un color distinto a mis días y te volviste parte de mi rutina más bonita. Ojalá te des cuenta de lo bien que le haces a mi cabeza y a mis ganas de coincidir contigo.',
   },
   {
     day: 10,
-    title: 'Generosidad Silenciosa',
-    message:
-      'La bondad no necesita aplausos para brillar. Un gesto amable con quien no lo espera multiplica la luz de la temporada.',
-    challenge:
-      'Haz hoy un favor pequeño o un cumplido sincero sin esperar nada a cambio.',
-    icon: '♡',
+    dateLabel: '10 de diciembre',
+    songTitle: 'Slow Down',
+    songArtist: 'Chase Atlantic',
+    artistGroup: 'Chase Atlantic',
+    quote:
+      'Solo te recuerdo que me encanta tu forma de ser (y que me caes demasiado bien… tal vez un poquito más que bien).',
+    letter:
+      'Vamos despacio, sin correr, pero con la suficiente sinceridad como para admitir que ya no te veo simplemente como una amistad más. Me gustas así, tal cual eres.',
   },
   {
     day: 11,
-    title: 'Pausa de Cuento',
-    message:
-      'Las historias nos prestan alas y nos abren puertas a cabañas nevadas, chimeneas encendidas y mundos llenos de asombro.',
-    challenge:
-      'Lee al menos diez páginas de un libro, cuento corto o artículo que te inspire antes de dormir.',
-    icon: '◫',
+    dateLabel: '11 de diciembre',
+    songTitle: 'Patadas de ahogado',
+    songArtist: 'Latin Mafia & HUMBE',
+    artistGroup: 'Latin Mafia',
+    quote:
+      'Si me preguntan qué es lo más bonito de mis últimos días, definitivamente sales tú en la respuesta.',
+    letter:
+      'No es exageración ni cursilería, es simplemente la realidad de lo que estoy viviendo contigo. Entre tanta rutina y cosas por hacer, tú eres mi pausa favorita.',
   },
   {
     day: 12,
-    title: 'Mitad del Camino',
-    message:
-      'Ya hemos abierto la mitad de las ventanitas y diciembre sigue desplegando su encanto. Celebra lo que has avanzado hasta hoy.',
-    challenge:
-      'Date un elogio por algo difícil que lograste superar durante este año.',
-    icon: '✵',
+    dateLabel: '12 de diciembre',
+    songTitle: 'Make It Right',
+    songArtist: 'BTS',
+    artistGroup: 'BTS',
+    quote:
+      'Ya vamos por la mitad de la cuenta regresiva y cada día me gusta más pasar tiempo contigo.',
+    letter:
+      'Qué locura cómo en tan poquito tiempo te has vuelto alguien tan especial para mí. Si la primera mitad del mes ya se sintió así de linda, no me imagino cómo terminará.',
   },
   {
     day: 13,
-    title: 'Dulce de Cocina',
-    message:
-      'Hornear o compartir un bocado dulce transforma una tarde común en una fiesta pequeña alrededor de la mesa.',
-    challenge:
-      'Prueba una receta sencilla, unas galletas o comparte tu postre favorito con alguien cercano.',
-    icon: '❋',
+    dateLabel: '13 de diciembre',
+    songTitle: 'Swim',
+    songArtist: 'Chase Atlantic',
+    artistGroup: 'Chase Atlantic',
+    quote:
+      'Me tienes pensando en ti mucho más de lo que probablemente te imaginas.',
+    letter:
+      'Apareces en mis pensamientos en momentos random: cuando escucho una canción, cuando veo algo gracioso o antes de irme a dormir. Definitivamente, me estás ganando la mente poquito a poco.',
   },
   {
     day: 14,
-    title: 'Abrigo para el Corazón',
-    message:
-      'Las sonrisas, las mantas suaves y las charlas largas sin prisa son la verdadera receta contra el frío de diciembre.',
-    challenge:
-      'Envuélvete en tu suéter o manta favorita y tómate veinte minutos para descansar sin culpas.',
-    icon: '☾',
+    dateLabel: '14 de diciembre',
+    songTitle: 'Se fue la luz',
+    songArtist: 'Latin Mafia',
+    artistGroup: 'Latin Mafia',
+    quote:
+      'No soy de forzar nada, pero contigo todo se siente tan natural que da gusto.',
+    letter:
+      'No tenemos que fingir ni pretender ser alguien más; lo nuestro fluye solo, sin reglas ni guiones. Y esa es justamente la parte que más me atrapa de lo que estamos construyendo.',
   },
   {
     day: 15,
-    title: 'Lazos y Cintas',
-    message:
-      'Envolver un detalle con esmero dice "pensé en ti" antes siquiera de abrir la caja. El afecto se nota en los pequeños cuidados.',
-    challenge:
-      'Prepara una nota bonita o comienza a envolver un regalo especial para alguien que quieres.',
-    icon: '❖',
+    dateLabel: '15 de diciembre',
+    songTitle: 'Boy With Luv',
+    songArtist: 'BTS',
+    artistGroup: 'BTS',
+    quote:
+      'Me encanta lo bien que nos entendemos sin tener que explicar demasiado.',
+    letter:
+      'Un emoji, un meme o una mirada bastan para saber qué estamos pensando. Tener esa complicidad con alguien se siente como ir un paso adelante de todo el mundo.',
   },
   {
     day: 16,
-    title: 'Paseo Bajo las Luces',
-    message:
-      'Las calles cambian de rostro en diciembre. Caminar despacio nos permite descubrir reflejos dorados que casi nunca vemos.',
-    challenge:
-      'Da un paseo corto observando los adornos del vecindario o admira los detalles iluminados de la casita 3D.',
-    icon: '⋆',
+    dateLabel: '16 de diciembre',
+    songTitle: 'Heaven and Back',
+    songArtist: 'Chase Atlantic',
+    artistGroup: 'Chase Atlantic',
+    quote:
+      'Te confieso algo: ya te has vuelto parte de mis planes favoritos antes de que los hagamos.',
+    letter:
+      'A veces veo un lugar lindo o una película que quiero ver y automáticamente pienso: "esto debería hacerlo contigo". Aunque no lo hayamos agendado todavía, ya tienes un espacio reservado en mi agenda.',
   },
   {
     day: 17,
-    title: 'Gracias por lo Simple',
-    message:
-      'La gratitud convierte lo que ya tenemos en suficiente y transforma lo cotidiano en una pequeña celebración.',
-    challenge:
-      'Escribe tres cosas sencillas de hoy por las que te sientes agradecido.',
-    icon: '✿',
+    dateLabel: '17 de diciembre',
+    songTitle: 'Continuo atardecer',
+    songArtist: 'Latin Mafia',
+    artistGroup: 'Latin Mafia',
+    quote:
+      'Que no se pierda nunca esta costumbre tan bonita de buscarnos en medio del día.',
+    letter:
+      'Ese "hola, ¿cómo vas?" tuyo vale oro para mí. Es una forma sutil de decirnos que, aunque cada uno esté en su mundo, nos seguimos teniendo presentes.',
   },
   {
     day: 18,
-    title: 'Cine Bajo la Manta',
-    message:
-      'Una buena historia en pantalla, unas palomitas tibias y compañía querida bastan para crear un recuerdo inolvidable.',
-    challenge:
-      'Elige una película clásica navideña o de animación cálida para ver esta noche.',
-    icon: '▣',
+    dateLabel: '18 de diciembre',
+    songTitle: 'Just One Day',
+    songArtist: 'BTS',
+    artistGroup: 'BTS',
+    quote:
+      'Gracias por llegar con esa energía tan linda y por hacerme reír tanto.',
+    letter:
+      'No sabes lo terapéutico que es hablar contigo después de un día pesado. A tu lado hasta los problemas se sienten más pequeños, y las risas se sienten mucho más sinceras.',
   },
   {
     day: 19,
-    title: 'Perdonar y Soltar',
-    message:
-      'El invierno enseña a dejar caer las hojas secas para que haya espacio limpio cuando regrese la primavera.',
-    challenge:
-      'Suelta una pequeña preocupación del día y prométete no llevarla contigo a la cama.',
-    icon: '○',
+    dateLabel: '19 de diciembre',
+    songTitle: 'Consume',
+    songArtist: 'Chase Atlantic',
+    artistGroup: 'Chase Atlantic',
+    quote:
+      'Me da mucha curiosidad saber hasta dónde nos lleva esto… pero por ahora, lo estoy disfrutando muchísimo.',
+    letter:
+      'Vivir el presente contigo no cuesta nada, porque cada conversación y cada momento tiene su propia magia. Sea lo que sea que pase después, ahora mismo estoy justo donde quiero estar.',
   },
   {
     day: 20,
-    title: 'Risas Compartidas',
-    message:
-      'Pocas melodías suenan tan bien como una carcajada honesta en buena compañía. La alegría también es una forma de refugio.',
-    challenge:
-      'Cuéntale una anécdota divertida a un amigo o familiar y regálense un buen rato de risas.',
-    icon: '☺',
+    dateLabel: '20 de diciembre',
+    songTitle: 'Juliet',
+    songArtist: 'Latin Mafia',
+    artistGroup: 'Latin Mafia',
+    quote:
+      'Si la suerte existe, la mía definitivamente tuvo que ver con cruzarme contigo.',
+    letter:
+      'Entre tanta gente, tantos horarios distintos y tantos caminos, qué increíble que nuestras rutas se hayan encontrado así. De verdad me alegro mucho de haber coincidido contigo.',
   },
   {
     day: 21,
-    title: 'La Noche Más Larga',
-    message:
-      'Incluso en la noche más extensa del invierno, la promesa del amanecer y de los días más luminosos ya viene en camino.',
-    challenge:
-      'Apaga las pantallas treinta minutos antes de dormir y deja que tus pensamientos reposen tranquilos.',
-    icon: '☽',
+    dateLabel: '21 de diciembre',
+    songTitle: 'Snow Flower',
+    songArtist: 'V (BTS)',
+    artistGroup: 'BTS',
+    quote:
+      'De verdad espero que estas fechas te traten tan bien como tú me haces sentir a mí.',
+    letter:
+      'Te mereces días tranquilos, rodeado de gente que te quiera bonito y de momentos que te hagan feliz. Por mi parte, aquí seguiré aportando mi granito de arena para sacarte una sonrisa.',
   },
   {
     day: 22,
-    title: 'Carta al Nuevo Año',
-    message:
-      'Cada capítulo nuevo empieza con una página en blanco y el coraje de imaginar algo más tierno, valiente y sereno.',
-    challenge:
-      'Escribe una frase corta con la intención que quieres llevar contigo al próximo año.',
-    icon: '✉',
+    dateLabel: '22 de diciembre',
+    songTitle: 'OHMAMI',
+    songArtist: 'Chase Atlantic',
+    artistGroup: 'Chase Atlantic',
+    quote:
+      'No sé qué título ponerle a lo nuestro, pero me encanta que sea algo tuyo y mío.',
+    letter:
+      'Hay un encanto único en no definir todavía las cosas y simplemente dejarnos llevar por la tensión bonita, el cariño y las ganas de vernos. Al final, lo que importa es lo que sentimos cuando estamos juntos.',
   },
   {
     day: 23,
-    title: 'La Víspera del Asombro',
-    message:
-      'Todo parece susurrar ilusión esta noche: las campanas a lo lejos, el tintineo de las tazas y la esperanza de volver a abrazarnos.',
-    challenge:
-      'Deja preparado un pequeño detalle especial para sorprender mañana a las personas que amas.',
-    icon: '☆',
+    dateLabel: '23 de diciembre',
+    songTitle: 'Christmas Love',
+    songArtist: 'Jimin (BTS)',
+    artistGroup: 'BTS',
+    quote:
+      'Ya casi es Navidad, y tenerte en mi vida ahora mismo es un regalo muy bonito.',
+    letter:
+      'Sin moños, sin cajas y sin pedirlo en ninguna carta, llegaste tú para alegrarme esta temporada. Gracias por ser parte de mis días y por hacer que estas fechas se sientan tan cálidas.',
   },
   {
     day: 24,
-    title: 'Nochebuena en la Casita Rosada',
-    message:
-      'Todas las ventanitas brillan juntas para recordarte que la verdadera magia de la Navidad habita en el amor que compartimos y en la paz de tu corazón. ¡Feliz Navidad!',
-    challenge:
-      'Brinda hoy por ti y por quienes iluminan tu vida. Abraza fuerte a alguien cercano o date un abrazo de gratitud.',
-    icon: '★',
+    dateLabel: '24 de diciembre',
+    songTitle: 'Siento que merezco más',
+    songArtist: 'Latin Mafia',
+    artistGroup: 'Latin Mafia',
+    quote:
+      '¡Llegamos al último día! Gracias por hacer de este cierre de año algo tan especial. Ojalá el próximo nos encuentre igual… o un poquito más cerca.',
+    letter:
+      'Se termina este calendario, pero ojalá no se terminen nuestras ganas de seguir eligiéndonos cada día. Que el nuevo año nos regale menos dudas, más planes juntos y la excusa perfecta para ver hacia dónde nos lleva todo esto.',
   },
 ];
 
 export function getAdventDay(day: number): AdventDay {
   const clamped = Math.max(1, Math.min(TOTAL_ADVENT_DAYS, Math.floor(day)));
   return ADVENT_DAYS[clamped - 1];
+}
+
+export function formatSongLabel(entry: AdventDay): string {
+  return `${entry.songTitle} – ${entry.songArtist}`;
+}
+
+export function getSpotifySearchUrl(entry: AdventDay): string {
+  const query = `${entry.songTitle} ${entry.songArtist}`;
+  return `https://open.spotify.com/search/${encodeURIComponent(query)}`;
+}
+
+export function getYouTubeSearchUrl(entry: AdventDay): string {
+  const query = `${entry.songTitle} ${entry.songArtist}`;
+  return `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`;
 }
